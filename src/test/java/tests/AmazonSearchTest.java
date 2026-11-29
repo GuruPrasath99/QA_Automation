@@ -12,7 +12,7 @@ import java.util.List;
 public class AmazonSearchTest extends BaseTest {
 
     @Test
-    public void searchIphoneAndCheckPrice() {
+    public void searchIphoneAndCheckPrice() throws Exception {
         WebDriver driver = DriverFactory.getDriver();
         AmazonPage amazon = new AmazonPage(driver);
 

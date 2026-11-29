@@ -15,7 +15,7 @@ public class ConfigReader {
     String basePath = System.getProperty("user.dir") + "\\src\\test\\resources\\properties\\";
 
 
-    private ConfigReader() throws IOException {                                               // private: no 'new' from outside
+    private ConfigReader() throws IOException {                            // private: no 'new' from outside
         System.out.println("Loading config files...");                     // should print ONCE
         for (ConfigFile file : ConfigFile.values()) {                      // load every file once
             files.put(file, load(basePath + file.getFileName()));

@@ -2,7 +2,7 @@
 <suite name="QA Automation Suite">
     <test name="Smoke Tests">
         <classes>
-            <class name="tests.SmokeTest"/>
+            <class name="tests.AmazonSearchTest"/>
         </classes>
     </test>
 </suite>

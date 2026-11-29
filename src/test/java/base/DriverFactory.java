@@ -41,15 +41,12 @@ public class DriverFactory {
         return webDriver;
     }
 
-    public static WebDriver getDriver() throws Exception {
-        BaseTest b = new BaseTest();
+    public static WebDriver getDriver() {
        return DRIVER.get();
     }
 
     public static void removeDriver() {
         DRIVER.remove();      // clears this thread's slot in the ThreadLocal
     }
-
-
 
 }

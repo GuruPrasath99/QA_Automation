@@ -20,6 +20,7 @@ public class BaseTest {
         driver = DriverFactory.createDriver(config.getPropValue(ConfigFile.CONFIG,"browser"));
         driver.manage().window().maximize();
         WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(15));
+
     }
 
     @AfterMethod
@@ -28,5 +29,6 @@ public class BaseTest {
         if (driver != null) {
             driver.quit();
         }
+        DriverFactory.removeDriver();
     }
 }

@@ -37,13 +37,19 @@ public class DriverFactory {
             default: throw new RuntimeException("Unsupported browser: " + browser);
         }
 
+        DRIVER.set(webDriver);
         return webDriver;
     }
 
-    public static WebDriver getDriver()
-    {
+    public static WebDriver getDriver() throws Exception {
+        BaseTest b = new BaseTest();
        return DRIVER.get();
     }
+
+    public static void removeDriver() {
+        DRIVER.remove();      // clears this thread's slot in the ThreadLocal
+    }
+
 
 
 }

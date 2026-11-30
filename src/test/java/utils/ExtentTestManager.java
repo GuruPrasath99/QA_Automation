@@ -9,6 +9,9 @@ public class ExtentTestManager {
     public static ExtentReports getInstance() throws Exception {
         ExtentSparkReporter sparkReporter = new ExtentSparkReporter("reports/TestReport.html");
         sparkReporter.config().setReportName("QA Automation Report");
+        if(extent==null) {
+            extent = new ExtentReports();
+        }
         extent.setSystemInfo("Browser",
                 ConfigReader.getInstance().getPropValue(ConfigFile.CONFIG, "browser"));
         extent.attachReporter(sparkReporter);

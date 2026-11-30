@@ -11,11 +11,13 @@ public class ExtentTestManager {
         sparkReporter.config().setReportName("QA Automation Report");
         if(extent==null) {
             extent = new ExtentReports();
+
+            extent.setSystemInfo("Browser",
+                    ConfigReader.getInstance().getPropValue(ConfigFile.CONFIG, "browser"));
+            extent.attachReporter(sparkReporter);
         }
-        extent.setSystemInfo("Browser",
-                ConfigReader.getInstance().getPropValue(ConfigFile.CONFIG, "browser"));
-        extent.attachReporter(sparkReporter);
         return extent;
+
     }
 
 

@@ -43,6 +43,8 @@ public class TestListener implements ITestListener {
     @Override
  public void onTestFailure(ITestResult result)
  {
+     extentTest.get().fail(result.getThrowable());   // always, first line
+
      WebDriver driver = DriverFactory.getDriver();
      if (driver == null) {
          return;                                   // setup failed, no browser to capture
@@ -62,7 +64,7 @@ public class TestListener implements ITestListener {
      Files.copy(src.toPath(), target);
 
          extentTest.get().addScreenCaptureFromPath(target.toAbsolutePath().toString());
-         extentTest.get().fail(result.getThrowable());
+
 
      } catch (IOException e) {
         System.out.println("Could not save screenshot: " + e.getMessage());

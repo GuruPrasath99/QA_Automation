@@ -5,7 +5,7 @@
     </listeners>
     <test name="Smoke Tests">
         <classes>
-            <class name="tests.AmazonSearchTest"/>
+            <class name="tests.actionPages"/>
         </classes>
     </test>
 </suite>

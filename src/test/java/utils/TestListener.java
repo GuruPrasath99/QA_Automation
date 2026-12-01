@@ -19,8 +19,7 @@ import java.util.Date;
 
 public class TestListener implements ITestListener {
 
-    private ThreadLocal<ExtentTest> extentTest = new ThreadLocal<>();
-
+    private static final ThreadLocal<ExtentTest> extentTest = new ThreadLocal<>();
     @Override
     public void onTestStart(ITestResult result) {
 
@@ -43,11 +42,11 @@ public class TestListener implements ITestListener {
     @Override
  public void onTestFailure(ITestResult result)
  {
-     extentTest.get().fail(result.getThrowable());   // always, first line
+     extentTest.get().fail(result.getThrowable());
 
      WebDriver driver = DriverFactory.getDriver();
      if (driver == null) {
-         return;                                   // setup failed, no browser to capture
+         return;
      }
 
      try {
@@ -72,14 +71,14 @@ public class TestListener implements ITestListener {
  }
 
     @Override
-    public void onTestSkipped(ITestResult result) {                          // NEW
+    public void onTestSkipped(ITestResult result) {
         extentTest.get().skip("Test skipped");
     }
 
     @Override
-    public void onFinish(ITestContext context) {                             // NEW
+    public void onFinish(ITestContext context) {
         try {
-            ExtentTestManager.getInstance().flush();                         // writes the HTML file
+            ExtentTestManager.getInstance().flush();
         } catch (Exception e) {
             System.out.println("Could not write report: " + e.getMessage());
         }

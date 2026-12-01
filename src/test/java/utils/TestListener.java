@@ -1,9 +1,11 @@
 package utils;
 
 import base.DriverFactory;
+import com.aventstack.extentreports.ExtentTest;
 import org.openqa.selenium.OutputType;
 import org.openqa.selenium.TakesScreenshot;
 import org.openqa.selenium.WebDriver;
+import org.testng.ITestContext;
 import org.testng.ITestListener;
 import org.testng.ITestResult;
 
@@ -17,23 +19,34 @@ import java.util.Date;
 
 public class TestListener implements ITestListener {
 
+    private static final ThreadLocal<ExtentTest> extentTest = new ThreadLocal<>();
     @Override
     public void onTestStart(ITestResult result) {
+
+        String testName = result.getMethod().getMethodName();
         System.out.println("STARTED: " + result.getMethod().getMethodName());
+        try
+        {
+            extentTest.set(ExtentTestManager.getInstance().createTest(testName));
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
     }
 
     @Override
     public void onTestSuccess(ITestResult result) {
         System.out.println("PASSED: " + result.getMethod().getMethodName());
+        extentTest.get().pass("Test Passed");
     }
 
     @Override
  public void onTestFailure(ITestResult result)
  {
-     WebDriver driver = DriverFactory.getDriver();
+     extentTest.get().fail(result.getThrowable());
 
+     WebDriver driver = DriverFactory.getDriver();
      if (driver == null) {
-         return;                                   // setup failed, no browser to capture
+         return;
      }
 
      try {
@@ -49,9 +62,26 @@ public class TestListener implements ITestListener {
      Path target = folder.resolve(fileName);
      Files.copy(src.toPath(), target);
 
-     System.out.println("Screenshot saved: " + target.toAbsolutePath());
- } catch (IOException e) {
+         extentTest.get().addScreenCaptureFromPath(target.toAbsolutePath().toString());
+
+
+     } catch (IOException e) {
         System.out.println("Could not save screenshot: " + e.getMessage());
     }
  }
+
+    @Override
+    public void onTestSkipped(ITestResult result) {
+        extentTest.get().skip("Test skipped");
+    }
+
+    @Override
+    public void onFinish(ITestContext context) {
+        try {
+            ExtentTestManager.getInstance().flush();
+        } catch (Exception e) {
+            System.out.println("Could not write report: " + e.getMessage());
+        }
+    }
+
 }

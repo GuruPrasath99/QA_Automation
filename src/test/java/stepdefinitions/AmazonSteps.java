@@ -23,6 +23,7 @@ public class AmazonSteps {
     @Given("the user opens Amazon")
     public void the_user_opens_amazon() {
         page().open();
+        page().continueShopping();
     }
 
     @When("the user searches for {string}")

@@ -75,8 +75,10 @@ public class AmazonPage {
     public void continueShopping()
     {
         By continueShopping = By.xpath("//button[@type='submit']");
-        driver.findElement(continueShopping).click();
-    }
+        List<WebElement> btn = driver.findElements(continueShopping);
+        if (!btn.isEmpty()) {
+            btn.getFirst().click();
+        }    }
 
     public void closeTabAndReturn() {
         driver.close();

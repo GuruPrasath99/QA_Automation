@@ -1,12 +1,16 @@
 package stepdefinitions;
 
 import base.DriverFactory;
+import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import org.openqa.selenium.WebDriver;
 import org.testng.Assert;
 import pages.AmazonPage;
+
+import java.util.List;
+import java.util.Map;
 
 public class AmazonSteps {
 
@@ -35,5 +39,17 @@ public class AmazonSteps {
     public void search_results_are_displayed() {
         int total = page().getResultCount();
         Assert.assertTrue(total > 0, "No search results found");
+    }
+
+
+    @When("the user enters these login details")
+    public void theUserEntersTheseLoginDetails(DataTable table) {
+        List<Map<String,String>> map = table.asMaps();
+        for(Map<String,String> t:map)
+        {
+            String user = t.get("username");
+            String pass = t.get("password");
+            System.out.println("Username is "+user +" password is "+pass);
+        }
     }
 }

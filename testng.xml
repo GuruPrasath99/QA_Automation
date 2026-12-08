@@ -5,7 +5,7 @@
     </listeners>
     <test name="Smoke Tests">
         <classes>
-            <class name="tests.workbook"/>
+            <class name="api.tests.BookingApi"/>
         </classes>
     </test>
 </suite>
